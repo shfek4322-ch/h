@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>안정형 남친, 불안형 만들기</title>
+<meta name="claude:search" content="캐릭터챗 작품 「안정형 남친, 불안형 만들기」 속 남자친구의 휴대폰을 들여다보는 사이트. 잠금을 풀고 채팅, 통화 기록, 사진첩, 메모, 연락처를 열어 본다. 상대가 아직 읽지 않은 메시지가 남아 있다.">
+<style>
+:root{--ink:#16141c;--card:#221f2b;--pink:#ff80aa;--fg:#f6f2f8;--sub:#b0aabe}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#08070c;color:var(--fg);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.55;word-break:keep-all}
+#phone{max-width:430px;height:100vh;height:100dvh;margin:0 auto;position:relative;overflow:hidden;background:var(--ink)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.scr{position:absolute;inset:0;display:none;flex-direction:column}.scr.on{display:flex;animation:in .25s}
+@keyframes in{from{opacity:0;transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#lock{align-items:center;padding:56px 16px 36px;background:linear-gradient(rgba(10,9,20,.45),transparent 40%,rgba(10,9,20,.75)),url(face.jpg) center/cover}
+.day{font-size:15px}.time{font-size:80px;font-weight:200;line-height:1.1}
+#unlock{margin-top:auto;padding:12px 30px;border-radius:30px;background:rgba(40,36,52,.7);font-size:14px}
+#home{padding:40px 22px 24px;background:linear-gradient(rgba(14,12,24,.5),rgba(14,12,24,.7)),url(v13.jpg) center/cover}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 8px;margin-top:28px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;position:relative}
+.app i{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-style:normal;font-size:30px}
+.badge{position:absolute;top:-6px;right:18px;background:#e12d41;border-radius:12px;font-size:12px;padding:0 7px}
+header{display:flex;align-items:center;gap:8px;padding:14px 12px;background:var(--card);font-weight:700}
+header button{font-size:22px;padding:0 10px}
+.body{flex:1;overflow-y:auto;padding:16px}
+#homebar{position:absolute;bottom:6px;left:50%;width:130px;height:22px;margin-left:-65px;z-index:5;display:none}
+#homebar::after{content:"";display:block;height:5px;margin-top:11px;border-radius:3px;background:rgba(255,255,255,.55)}
+.msg{max-width:76%;padding:9px 13px;border-radius:16px;margin-bottom:8px;font-size:15px;width:fit-content}
+.him{background:#fff;color:#1c1c1e}.me{background:#fee500;color:#1c1c1e;margin-left:auto}
+.sys{margin:10px auto;font-size:12px;color:#44566a;text-align:center}
+#kakao{background:#b2c7d9;color:#1c1c1e}#kakao header{background:#a8bfd3}
+#choices{padding:10px 10px 30px;background:#eef1f5;display:flex;flex-direction:column;gap:7px}
+#choices button{background:#fff;color:#1c1c1e;border-radius:12px;padding:10px 12px;text-align:left;font-size:14px}
+.row{display:flex;justify-content:space-between;width:100%;text-align:left;padding:14px 4px;border-bottom:1px solid #35313f}
+.row span{color:var(--sub);font-size:13px}
+#calling{align-items:center;padding:70px 24px 50px;text-align:center;background:linear-gradient(rgba(10,9,20,.6),rgba(10,9,20,.85)),url(face.jpg) center/cover}
+#calltext{margin:auto 0;font-size:19px;min-height:6em}
+.round{width:68px;height:68px;border-radius:50%;background:#e12d41;font-size:28px}
+#thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;align-content:start}#thumbs img{width:100%;aspect-ratio:1;object-fit:cover}
+#view{background:#000;justify-content:center}#view img{width:100%}
+.pic{width:100%;border-radius:16px;display:block;margin-bottom:14px}
+#dots{display:flex;justify-content:space-between;position:relative;margin:18px 4px}
+#dots::before{content:"";position:absolute;left:10px;right:10px;top:50%;height:8px;margin-top:-4px;background:linear-gradient(90deg,#f8f8f8,#ffcd46,#ff913c,#a86eeb,#e12d41)}
+#dots span{position:relative;width:40px;height:40px;border-radius:50%;border:5px solid var(--ink);opacity:.45}
+#dots span.now{opacity:1;border-color:var(--fg);transform:scale(1.18)}
+.center{text-align:center}
+dl{display:grid;grid-template-columns:64px 1fr;gap:10px;margin-top:14px}dt{color:var(--pink);font-weight:700}
+.memo{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}.memo b{color:var(--pink)}
+
+#lock,#home{background:linear-gradient(160deg,#4a3350,#1b1a2e 55%,#2b2038)}
+.lockheart{margin-top:auto;margin-bottom:auto;font-size:15px;text-align:center;color:#ffd5e3}.lockheart i{display:block;font-size:90px;font-style:normal}
+#kakao .row{border-color:#9db3c8;align-items:center;gap:10px}#kakao .row span{color:#44566a;text-align:right}
+.line{display:flex;align-items:flex-end;gap:5px;margin-bottom:8px}.line .msg{margin:0}.line small{font-size:11px;color:#44566a;line-height:1.3}
+.line.mine{flex-direction:row-reverse}.line.mine small{text-align:right}.line.mine small b{color:#d9a800;display:block}
+#input{padding:10px 12px 30px;background:#eef1f5}#input div{background:#fff;border-radius:20px;padding:9px 14px;color:#777;font-size:14px}
+.tile{aspect-ratio:1;width:100%;background:linear-gradient(150deg,#6b4a66,#2d2842);display:grid;place-items:center;font-size:12px;padding:6px;text-align:center}
+.tile em{display:block;font-size:28px;font-style:normal}
+.full{grid-column:1/-1;font-size:13px;color:var(--pink);padding:14px 4px 6px}
+#input div{min-height:42px;color:#1c1c1e}#cur{display:inline-block;width:2px;height:17px;margin-left:1px;vertical-align:-3px;background:#3a7bfd;animation:blink 1s steps(1) infinite!important}@keyframes blink{50%{opacity:0}}
+#noti{width:100%;text-align:left;padding:13px 16px;border-radius:20px;background:rgba(255,255,255,.16);animation:drop .5s 1.2s both;margin-bottom:14px}#noti b{display:flex;justify-content:space-between;font-size:13px;color:var(--pink)}#noti b span{color:var(--sub);font-weight:400}@keyframes drop{from{opacity:0;transform:translateY(-30px);visibility:hidden}}
+</style></head><body><div id="phone">
+<section class="scr on" id="lock"><div class="day">3월 6일 토요일</div><div class="time">22:40</div><div class="lockheart"><i>❤️</i></div><button id="noti" data-go="kakao"><b>서지후<span>지금</span></b>아직도 연락 없냐?</button><button id="unlock">눌러서 잠금 해제</button></section>
+<section class="scr" id="home"><div class="center"><div class="day">3월 6일 토요일</div><div style="color:var(--sub);font-size:13px">도윤의 휴대폰</div></div><div id="grid"></div></section>
+<section class="scr" id="kakao"><header><button data-go="home" aria-label="뒤로">‹</button>채팅</header><div class="body">
+<button class="row" data-go="room"><b>❤️<br><span>자?</span></b><span>오후 10:12</span></button>
+<div class="row"><b>서지후<br><span>아직도 연락 없냐?</span></b><span>오후 9:05</span></div>
+<div class="row"><b>엄마<br><span>반찬 가져가라. 여자친구 것도 쌌다</span></b><span>오후 2:30</span></div>
+<div class="row"><b>설계 2팀<br><span>월요일 도면 확인 부탁드려요</span></b><span>어제</span></div></div></section>
+<section class="scr" id="room" style="background:#b2c7d9;color:#1c1c1e"><header style="background:#a8bfd3"><button data-go="kakao" aria-label="뒤로">‹</button>❤️</header><div class="body" id="log"></div><div id="input"><div><span id="typed"></span><span id="cur"></span></div></div></section>
+<section class="scr" id="phoneapp"><header><button data-go="home" aria-label="뒤로">‹</button>최근 통화</header><div class="body">
+<div class="row">❤️ ↗<span>오늘 22:05 · 응답 없음</span></div>
+<div class="row">서지후<span>오늘 21:00 · 32분</span></div>
+<div class="row">❤️ ↗<span>오늘 21:48 · 응답 없음</span></div>
+<div class="row">❤️ ↙<span>어제 23:10 · 41분</span></div>
+<div class="row">엄마<span>목요일 · 6분</span></div></div></section>
+<section class="scr" id="album"><header><button data-go="home" aria-label="뒤로">‹</button>사진</header><div class="body" id="thumbs"></div></section>
+<section class="scr" id="view"><img id="big" alt="사진 크게 보기"><p id="cap" class="center" style="padding-top:14px"></p><button data-go="album" style="padding:24px">닫기</button></section>
+<section class="scr" id="memo"><header><button data-go="home" aria-label="뒤로">‹</button>메모</header><div class="body">
+<div class="memo"><b>📌 자기 취향</b><br>아아 샷 추가 X, 얼음 적게.<br>떡볶이는 2단계. 3단계는 먹고 후회함.<br>추우면 말 안 하고 손만 비빔. 겉옷 챙기기.</div>
+<div class="memo"><b>📌 기억할 것</b><br>생리통 약 서랍에 채워 두기<br>영수증 버리지 말라고 함 (가계부)<br>"괜찮아"를 두 번 말하면 안 괜찮은 것</div>
+<div class="memo"><b>2주년 반</b><br>첫 데이트 갔던 식당 다시 예약.<br>편지는 짧게. 길면 내가 더 부끄러움.</div>
+<div class="memo"><b>언젠가</b><br>침대는 큰 걸로. 자기는 자면서 굴러감.<br>부모님께는 봄 지나고 말씀드리기.</div>
+<div class="memo"><b>오늘</b><br>국 끓임. 내일 아침 가져가기.<br>연락 없는 건 바빠서겠지.<br>…전화는 한 번만 더.</div></div></section>
+<section class="scr" id="contact"><header><button data-go="home" aria-label="뒤로">‹</button>연락처</header><div class="body">
+<div class="center" style="font-size:70px">❤️</div><h2 class="center">❤️</h2>
+<dl><dt>생일</dt><dd>까먹으면 안 됨 (안 까먹음)</dd><dt>벨소리</dt><dd>이 번호만 무음 해제</dd><dt>메모</dt><dd>겁 많으면서 공포영화 고름. 옆에 있어 주기</dd></dl></div></section>
+<button id="homebar" aria-label="홈으로"></button>
+</div>
+<script>
+const $=id=>document.getElementById(id);let tt;
+// 한글이 자모 단위로 쳐졌다가 지워짐. [보이는 글자, 다음까지 ms]
+const F=[['',1400],['ㅂ',170],['보',220],['보ㄱ',180],['보고',420],['보고 ',260],['보고 ㅅ',200],['보고 시',150],['보고 싶',280],['보고 싶ㅇ',190],['보고 싶어',2200],['보고 싶',130],['보고 ',130],['보고',120],['보',120],['',2600]];
+function typing(i=0){clearTimeout(tt);$('typed').textContent=F[i][0];tt=setTimeout(()=>typing((i+1)%F.length),F[i][1])}
+
+function go(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('homebar').style.display=['lock','home','room'].includes(id)?'none':'block';if(id==='home')apps();if(id==='room'){$('log').scrollTop=1e9;typing()}else clearTimeout(tt)}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('unlock').onclick=()=>go('home');$('homebar').onclick=()=>go('home');
+function apps(){$('grid').textContent='';[['카톡','💬','#fee500','kakao'],['전화','📞','#34c759','phoneapp'],['사진','🌸','#f7a8c4','album'],['메모','📝','#e9b949','memo'],['연락처','👤','#5b8def','contact']].forEach(([n,e,c,id])=>{
+const b=document.createElement('button');b.className='app';b.innerHTML='<i style="background:'+c+'">'+e+'</i>'+n;b.onclick=()=>go(id);$('grid').appendChild(b)})}
+// [도윤이 보냄(1/0), 시간, 내용, 안읽음]
+[[0,'오후 5:40','나 친구들 만나고 올게'],[1,'오후 5:41','응 재밌게 놀아. 끝나면 말해'],[0,'오후 5:42','웅'],[1,'오후 7:12','집 도착했어?',1],[1,'오후 7:13','천천히 답해도 돼',1],[1,'오후 8:30','국 끓였어. 내일 가져갈게',1],[1,'오후 9:47','아직 밖이야? 데리러 갈까',1],[1,'오후 10:12','자?',1]].forEach(([mine,time,text,un])=>{
+const l=document.createElement('div'),m=document.createElement('div'),s=document.createElement('small');l.className='line'+(mine?' mine':'');m.className='msg '+(mine?'me':'him');m.textContent=text;if(un){const b=document.createElement('b');b.textContent='1';s.appendChild(b)}s.append(time);l.append(m,s);$('log').appendChild(l)});
+function label(t){const d=document.createElement('div');d.className='full';d.textContent=t;$('thumbs').appendChild(d)}
+function tile(src,cap,icon){const b=document.createElement('button');
+if(src){const i=document.createElement('img');i.src=src+'.jpg';i.alt=cap;i.loading='lazy';b.appendChild(i);b.onclick=()=>{$('big').src=i.src;$('cap').textContent=cap;go('view')}}
+else{b.className='tile';b.innerHTML='<div><em>'+icon+'</em>'+cap+'</div>'}$('thumbs').appendChild(b)}
+label('❤️');[['자는 거','😴'],['먹는 거','🍜'],['뒷모습','🚶‍♀️']].forEach(([c,i])=>tile(null,c,i));
+label('같이');[['첫 데이트','☕'],['손','🤝'],['네컷사진','📸']].forEach(([c,i])=>tile(null,c,i));
+label('자기 주려고');[['끓인 국','🍲'],['사 둔 딸기','🍓'],['예약한 식당','🍽️']].forEach(([c,i])=>tile(null,c,i));
+</script></body></html>
