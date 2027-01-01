@@ -58,33 +58,57 @@ dl{display:grid;grid-template-columns:64px 1fr;gap:10px;margin-top:14px}dt{color
 .tile em{display:block;font-size:28px;font-style:normal}
 .full{grid-column:1/-1;font-size:13px;color:var(--pink);padding:14px 4px 6px}
 #input div{min-height:42px;color:#1c1c1e}#cur{display:inline-block;width:2px;height:17px;margin-left:1px;vertical-align:-3px;background:#3a7bfd;animation:blink 1s steps(1) infinite!important}@keyframes blink{50%{opacity:0}}
-#noti{width:100%;text-align:left;padding:13px 16px;border-radius:20px;background:rgba(255,255,255,.16);animation:drop .5s 1.2s both;margin-bottom:14px}#noti b{display:flex;justify-content:space-between;font-size:13px;color:var(--pink)}#noti b span{color:var(--sub);font-weight:400}@keyframes drop{from{opacity:0;transform:translateY(-30px);visibility:hidden}}
+#noti{width:100%;text-align:left;padding:13px 16px;border-radius:20px;background:rgba(24,20,34,.86);animation:drop .5s 1.2s both;margin-bottom:14px}#noti b{display:flex;justify-content:space-between;font-size:13px;color:var(--pink)}#noti b span{color:var(--sub);font-weight:400}@keyframes drop{from{opacity:0;transform:translateY(-30px);visibility:hidden}}
+#lock{background:linear-gradient(rgba(10,8,20,.25),transparent 30%),url(wall.jpg) center bottom/cover}#home{background:linear-gradient(rgba(14,12,24,.45),rgba(14,12,24,.55)),url(wall.jpg) center bottom/cover}
+#view{background:#000}#slides{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#slides::-webkit-scrollbar{display:none}#slides>div{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;height:100%}#slides img{width:100%;max-height:100%;object-fit:contain;min-height:0}#nav{display:flex;justify-content:space-between;padding:8px 24px 34px}#nav button{padding:8px 18px;font-size:18px}
+#dock{margin-top:auto;display:flex;justify-content:space-around;padding:14px 8px;border-radius:30px;background:rgba(255,255,255,.2);backdrop-filter:blur(18px)}
+#bgm{position:absolute;top:10px;right:10px;z-index:6;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.35)}
+.scr{padding-top:30px}#lock{padding-top:60px}#home{padding-top:58px}
+#bar{position:absolute;top:0;left:0;right:0;height:30px;z-index:7;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:13px;font-weight:700;color:#fff;pointer-events:none}
+#bar .r{display:flex;align-items:center;gap:8px}#batt{width:24px;height:12px;border:1.5px solid currentColor;border-radius:4px;position:relative;margin-left:-3px}
+#batt::before{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:3px;border-radius:1px;background:#ff453a}#batt::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;background:currentColor}
+#bgm{top:40px}
+[hidden]{display:none!important}#memo .body{overflow-y:auto}#lockmemo{display:block;width:100%;text-align:left}#lockmemo span{font-size:13px;color:var(--sub)}
+#pad{text-align:center;padding-bottom:30px}#hint{font-size:13px;color:var(--sub)}#pins{font-size:26px;letter-spacing:10px;margin:8px 0 12px}
+#keys{display:grid;grid-template-columns:repeat(3,64px);gap:10px;justify-content:center}#keys button{height:52px;border-radius:26px;background:var(--card);font-size:20px}
 </style></head><body><div id="phone">
-<section class="scr on" id="lock"><div class="day">3월 6일 토요일</div><div class="time">22:40</div><div class="lockheart"><i>❤️</i></div><button id="noti" data-go="kakao"><b>서지후<span>지금</span></b>아직도 연락 없냐?</button><button id="unlock">눌러서 잠금 해제</button></section>
-<section class="scr" id="home"><div class="center"><div class="day">3월 6일 토요일</div><div style="color:var(--sub);font-size:13px">도윤의 휴대폰</div></div><div id="grid"></div></section>
+<div id="bar"><span>22:40</span><span class="r"><span aria-label="4월 17일까지 42일">❤️ D-42</span><span aria-label="배터리 12퍼센트">12%</span><i id="batt" aria-hidden="true"></i></span></div>
+<section class="scr on" id="lock"><div class="day">3월 6일 토요일</div><div class="time">22:40</div><div class="lockheart"></div><button id="noti" data-chat="jihu"><b>서지후<span>지금</span></b>아직도 연락 없냐?</button><button id="unlock">눌러서 잠금 해제</button></section>
+<section class="scr" id="home"><div class="center"><div class="day">3월 6일 토요일</div><div style="color:var(--sub);font-size:13px">도윤의 휴대폰</div></div><div id="grid"></div><nav id="dock" aria-label="자주 쓰는 앱"></nav></section>
 <section class="scr" id="kakao"><header><button data-go="home" aria-label="뒤로">‹</button>채팅</header><div class="body">
 <button class="row" data-go="room"><b>❤️<br><span>자?</span></b><span>오후 10:12</span></button>
-<div class="row"><b>서지후<br><span>아직도 연락 없냐?</span></b><span>오후 9:05</span></div>
-<div class="row"><b>엄마<br><span>반찬 가져가라. 여자친구 것도 쌌다</span></b><span>오후 2:30</span></div>
-<div class="row"><b>설계 2팀<br><span>월요일 도면 확인 부탁드려요</span></b><span>어제</span></div></div></section>
+<button class="row" data-chat="jihu"><b>서지후<br><span>아직도 연락 없냐?</span></b><span>오후 10:38</span></button>
+<button class="row" data-chat="mom"><b>엄마<br><span>여자친구 것도 쌌다</span></b><span>오후 2:30</span></button>
+<button class="row" data-chat="team"><b>설계 2팀 (4)<br><span>월요일 도면 확인 부탁드려요</span></b><span>어제</span></button></div></section>
 <section class="scr" id="room" style="background:#b2c7d9;color:#1c1c1e"><header style="background:#a8bfd3"><button data-go="kakao" aria-label="뒤로">‹</button>❤️</header><div class="body" id="log"></div><div id="input"><div><span id="typed"></span><span id="cur"></span></div></div></section>
+<section class="scr" id="other" style="background:#b2c7d9;color:#1c1c1e"><header style="background:#a8bfd3"><button data-go="kakao" aria-label="뒤로">‹</button><span id="who"></span></header><div class="body" id="log2"></div></section>
 <section class="scr" id="phoneapp"><header><button data-go="home" aria-label="뒤로">‹</button>최근 통화</header><div class="body">
 <div class="row">❤️ ↗<span>오늘 22:05 · 응답 없음</span></div>
 <div class="row">서지후<span>오늘 21:00 · 32분</span></div>
 <div class="row">❤️ ↗<span>오늘 21:48 · 응답 없음</span></div>
 <div class="row">❤️ ↙<span>어제 23:10 · 41분</span></div>
 <div class="row">엄마<span>목요일 · 6분</span></div></div></section>
+<section class="scr" id="sms"><header><button data-go="home" aria-label="뒤로">‹</button>메시지</header><div class="body">
+<div class="row"><b>성수동 식당<br><span>4/17(토) 오후 7시, 2분 예약 확정되었습니다</span></b><span>오후 1:05</span></div>
+<div class="row"><b>꽃집<br><span>말씀하신 날짜에 튤립 준비해 둘게요</span></b><span>어제</span></div>
+<div class="row"><b>택배<br><span>주문하신 상품이 문 앞에 도착했습니다</span></b><span>목요일</span></div>
+<div class="row"><b>엄마<br><span>밥은 먹고 다니니</span></b><span>수요일</span></div></div></section>
 <section class="scr" id="album"><header><button data-go="home" aria-label="뒤로">‹</button>사진</header><div class="body" id="thumbs"></div></section>
-<section class="scr" id="view"><img id="big" alt="사진 크게 보기"><p id="cap" class="center" style="padding-top:14px"></p><button data-go="album" style="padding:24px">닫기</button></section>
+<section class="scr" id="view"><div id="slides" tabindex="0"></div><p id="cap" class="center" style="padding-top:12px" aria-live="polite"></p><div id="nav"><button id="prev" aria-label="이전 사진">‹</button><button data-go="album">닫기</button><button id="next" aria-label="다음 사진">›</button></div></section>
 <section class="scr" id="memo"><header><button data-go="home" aria-label="뒤로">‹</button>메모</header><div class="body">
 <div class="memo"><b>📌 자기 취향</b><br>아아 샷 추가 X, 얼음 적게.<br>떡볶이는 2단계. 3단계는 먹고 후회함.<br>추우면 말 안 하고 손만 비빔. 겉옷 챙기기.</div>
 <div class="memo"><b>📌 기억할 것</b><br>생리통 약 서랍에 채워 두기<br>영수증 버리지 말라고 함 (가계부)<br>"괜찮아"를 두 번 말하면 안 괜찮은 것</div>
 <div class="memo"><b>2주년 반</b><br>첫 데이트 갔던 식당 다시 예약.<br>편지는 짧게. 길면 내가 더 부끄러움.</div>
 <div class="memo"><b>언젠가</b><br>침대는 큰 걸로. 자기는 자면서 굴러감.<br>부모님께는 봄 지나고 말씀드리기.</div>
-<div class="memo"><b>오늘</b><br>국 끓임. 내일 아침 가져가기.<br>연락 없는 건 바빠서겠지.<br>…전화는 한 번만 더.</div></div></section>
+<div class="memo"><b>오늘</b><br>내일 아침 얼굴 보러 가기.<br>연락 없는 건 바빠서겠지.<br>…전화는 한 번만 더.</div><button class="memo" id="lockmemo">🔒 <b>비밀 메모</b><br><span>눌러서 열기</span></button>
+<div id="pad" hidden><p id="hint">비밀번호 4자리 · 우리 기념일</p><div id="pins" aria-live="polite">○○○○</div><div id="keys"></div></div>
+<div id="secret" hidden><div class="memo"><b>3월 6일 22:40</b><br>연락이 없다. 보고 싶다.<br>놀고 있겠지. 걱정되면 물어보면 되고.<br>내일 만나면 말해야지.<br>어제 좀 기다렸다고.</div>
+<div class="memo"><b>4월 17일에 줄 편지</b><br>자기야.<br>2년 반이나 됐는데<br>아직도 네 이름이 뜨면 좋아.<br>올해도 잘 부탁해.</div></div></div></section>
 <section class="scr" id="contact"><header><button data-go="home" aria-label="뒤로">‹</button>연락처</header><div class="body">
 <div class="center" style="font-size:70px">❤️</div><h2 class="center">❤️</h2>
 <dl><dt>생일</dt><dd>까먹으면 안 됨 (안 까먹음)</dd><dt>벨소리</dt><dd>이 번호만 무음 해제</dd><dt>메모</dt><dd>겁 많으면서 공포영화 고름. 옆에 있어 주기</dd></dl></div></section>
+<audio id="au" src="bgm.mp3" loop preload="auto" playsinline></audio>
+<button id="bgm" aria-label="배경음악 켜고 끄기" aria-pressed="false">🔇</button>
 <button id="homebar" aria-label="홈으로"></button>
 </div>
 <script>
@@ -93,19 +117,50 @@ const $=id=>document.getElementById(id);let tt;
 const F=[['',1400],['ㅂ',170],['보',220],['보ㄱ',180],['보고',420],['보고 ',260],['보고 ㅅ',200],['보고 시',150],['보고 싶',280],['보고 싶ㅇ',190],['보고 싶어',2200],['보고 싶',130],['보고 ',130],['보고',120],['보',120],['',2600]];
 function typing(i=0){clearTimeout(tt);$('typed').textContent=F[i][0];tt=setTimeout(()=>typing((i+1)%F.length),F[i][1])}
 
-function go(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('homebar').style.display=['lock','home','room'].includes(id)?'none':'block';if(id==='home')apps();if(id==='room'){$('log').scrollTop=1e9;typing()}else clearTimeout(tt)}
+function go(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('homebar').style.display=['lock','home','room','other'].includes(id)?'none':'block';$('bar').style.color=['room','kakao','other'].includes(id)?'#1c1c1e':'#fff';if(id==='home')apps();if(id==='room'){$('log').scrollTop=1e9;typing()}else clearTimeout(tt)}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('unlock').onclick=()=>go('home');$('homebar').onclick=()=>go('home');
-function apps(){$('grid').textContent='';[['카톡','💬','#fee500','kakao'],['전화','📞','#34c759','phoneapp'],['사진','🌸','#f7a8c4','album'],['메모','📝','#e9b949','memo'],['연락처','👤','#5b8def','contact']].forEach(([n,e,c,id])=>{
-const b=document.createElement('button');b.className='app';b.innerHTML='<i style="background:'+c+'">'+e+'</i>'+n;b.onclick=()=>go(id);$('grid').appendChild(b)})}
+function icon([n,e,c,id],box){const b=document.createElement('button');b.className='app';b.setAttribute('aria-label',n);b.innerHTML='<i style="background:'+c+'">'+e+'</i>'+(box.id==='dock'?'':n);b.onclick=()=>go(id);box.appendChild(b)}
+function apps(){$('grid').textContent='';$('dock').textContent='';
+[['사진','🌸','#f7a8c4','album'],['메모','📝','#e9b949','memo'],['연락처','👤','#5b8def','contact']].forEach(a=>icon(a,$('grid')));
+[['전화','📞','#34c759','phoneapp'],['문자','✉️','#30b0c7','sms'],['카톡','💬','#fee500','kakao']].forEach(a=>icon(a,$('dock')))}
 // [도윤이 보냄(1/0), 시간, 내용, 안읽음]
-[[0,'오후 5:40','나 친구들 만나고 올게'],[1,'오후 5:41','응 재밌게 놀아. 끝나면 말해'],[0,'오후 5:42','웅'],[1,'오후 7:12','집 도착했어?',1],[1,'오후 7:13','천천히 답해도 돼',1],[1,'오후 8:30','국 끓였어. 내일 가져갈게',1],[1,'오후 9:47','아직 밖이야? 데리러 갈까',1],[1,'오후 10:12','자?',1]].forEach(([mine,time,text,un])=>{
+[[0,'오후 5:40','나 친구들 만나고 올게'],[1,'오후 5:41','응 재밌게 놀아. 끝나면 말해'],[0,'오후 5:42','웅'],[1,'오후 7:12','집 도착했어?',1],[1,'오후 7:13','천천히 답해도 돼',1],[1,'오후 8:30','오늘 춥대. 따뜻하게 있어',1],[1,'오후 9:47','아직 밖이야? 데리러 갈까',1],[1,'오후 10:12','자?',1]].forEach(([mine,time,text,un])=>{
 const l=document.createElement('div'),m=document.createElement('div'),s=document.createElement('small');l.className='line'+(mine?' mine':'');m.className='msg '+(mine?'me':'him');m.textContent=text;if(un){const b=document.createElement('b');b.textContent='1';s.appendChild(b)}s.append(time);l.append(m,s);$('log').appendChild(l)});
+let shots=[],cur=0;
+function mark(n){cur=n;$('cap').textContent=shots[n]+'  '+(n+1)+' / '+shots.length}
+function show(n,smooth){n=Math.max(0,Math.min(shots.length-1,n));$('slides').scrollTo({left:n*$('slides').clientWidth,behavior:smooth?'smooth':'auto'});mark(n)}
+$('slides').onscroll=()=>{const w=$('slides').clientWidth;if(w)mark(Math.round($('slides').scrollLeft/w))};
+$('prev').onclick=()=>show(cur-1,true);$('next').onclick=()=>show(cur+1,true);
+$('slides').onkeydown=e=>{if(e.key==='ArrowLeft')show(cur-1,true);if(e.key==='ArrowRight')show(cur+1,true)};
 function label(t){const d=document.createElement('div');d.className='full';d.textContent=t;$('thumbs').appendChild(d)}
 function tile(src,cap,icon){const b=document.createElement('button');
-if(src){const i=document.createElement('img');i.src=src+'.jpg';i.alt=cap;i.loading='lazy';b.appendChild(i);b.onclick=()=>{$('big').src=i.src;$('cap').textContent=cap;go('view')}}
+if(src){const i=document.createElement('img');i.src=src+'.jpg';i.alt=cap;i.loading='lazy';b.appendChild(i);const n=shots.push(cap)-1,sl=document.createElement('div'),bi=document.createElement('img');bi.src=i.src;bi.alt=cap;sl.appendChild(bi);$('slides').appendChild(sl);b.onclick=()=>{go('view');show(n,false)}}
 else{b.className='tile';b.innerHTML='<div><em>'+icon+'</em>'+cap+'</div>'}$('thumbs').appendChild(b)}
-label('❤️');[['자는 거','😴'],['먹는 거','🍜'],['뒷모습','🚶‍♀️']].forEach(([c,i])=>tile(null,c,i));
-label('같이');[['첫 데이트','☕'],['손','🤝'],['네컷사진','📸']].forEach(([c,i])=>tile(null,c,i));
-label('자기 주려고');[['끓인 국','🍲'],['사 둔 딸기','🍓'],['예약한 식당','🍽️']].forEach(([c,i])=>tile(null,c,i));
+label('❤️');tile('g4','자는 거');tile('g5','먹는 거');
+label('같이');tile('g1','첫 데이트');tile('g2','카페');tile('g3','네컷사진');tile('g6','손 잡고');tile('g7','거울셀카');
+
+// 다른 대화방. ['', 시간, 내용]=도윤, [이름, 시간, 내용]=상대
+const CH={jihu:['서지후',[['서지후','오후 9:01','뭐하냐'],['','오후 9:02','집이야'],['서지후','오후 9:02','집돌이냐 ㅋㅋ 나와 한잔하게'],['','오후 9:03','애인 연락 기다리는 중'],['서지후','오후 9:04','2년 반인데 아직도? 징하다'],['','오후 9:05','2년 반이니까'],['서지후','오후 9:05','야 너 안 걱정되냐'],['','오후 9:07','친구들 만난댔어. 놀고 있겠지'],['서지후','오후 10:38','아직도 연락 없냐?']]],
+mom:['엄마',[['엄마','오후 2:28','반찬 가져가라'],['엄마','오후 2:30','여자친구 것도 쌌다'],['','오후 2:41','내 것보다 많은 거 아니야?'],['엄마','오후 2:42','당연하지'],['엄마','오후 2:42','그 애는 언제 또 데려오니'],['','오후 2:45','물어볼게. 봄에 갈게']]],
+team:['설계 2팀 (4)',[['박 팀장','어제 5:50','월요일 도면 확인 부탁드려요'],['','어제 5:52','네, 오전에 올리겠습니다'],['이 주임','어제 5:55','도윤 선배 4월 17일 반차 쓰셨던데요?'],['','어제 6:02','약속 있어'],['이 주임','어제 6:03','기념일이죠 ㅋㅋ'],['','어제 6:10','도면이나 봐']]]};
+function openChat(k){const[name,list]=CH[k];$('who').textContent=name;const log=$('log2');log.textContent='';
+list.forEach(([who,time,text])=>{if(who&&k==='team'){const n=document.createElement('small');n.textContent=who;n.style.cssText='display:block;font-size:12px;margin-bottom:3px';log.appendChild(n)}
+const l=document.createElement('div'),m=document.createElement('div'),t=document.createElement('small');l.className='line'+(who?'':' mine');m.className='msg '+(who?'him':'me');m.textContent=text;t.textContent=time;l.append(m,t);log.appendChild(l)});go('other');log.scrollTop=1e9}
+document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.chat));
+// 배경음악: audio 태그는 아이폰 무음 모드에서도 소리가 남
+const au=$('au');au.volume=.6;
+function icon2(){const v=!au.paused;$('bgm').textContent=v?'🔊':'🔇';$('bgm').setAttribute('aria-pressed',v)}
+au.onplay=au.onpause=icon2;
+function music(v){if(v){const p=au.play();if(p)p.catch(icon2)}else au.pause()}
+$('bgm').onclick=()=>music(au.paused);
+let started=false;
+['unlock','noti'].forEach(id=>$(id).addEventListener('click',()=>{if(!started){started=true;music(true)}}));
+// 비밀 메모: 기념일 4월 17일
+let pin='';
+const pins=()=>$('pins').textContent='●'.repeat(pin.length)+'○'.repeat(4-pin.length);
+['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(k=>{const b=document.createElement(k?'button':'span');b.textContent=k;if(k)b.onclick=()=>{
+if(k==='⌫')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;pins();$('hint').textContent='비밀번호 4자리 · 우리 기념일';
+if(pin.length===4){if(pin==='0417'){$('pad').hidden=$('lockmemo').hidden=true;$('secret').hidden=false;$('secret').scrollIntoView({behavior:'smooth'})}else{$('hint').textContent='틀렸어. 자기랑 나랑 특별한 날';pin='';pins()}}};$('keys').appendChild(b)});
+$('lockmemo').onclick=()=>{$('pad').hidden=!$('pad').hidden;if(!$('pad').hidden)$('pad').scrollIntoView({behavior:'smooth',block:'end'})};
 </script></body></html>
