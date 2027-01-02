@@ -76,7 +76,7 @@ dl{display:grid;grid-template-columns:64px 1fr;gap:10px;margin-top:14px}dt{color
 <section class="scr on" id="lock"><div class="day">3월 6일 토요일</div><div class="time">22:40</div><div class="lockheart"></div><button id="noti" data-chat="jihu"><b>서지후<span>지금</span></b>아직도 연락 없냐?</button><button id="unlock">눌러서 잠금 해제</button></section>
 <section class="scr" id="home"><div class="center"><div class="day">3월 6일 토요일</div><div style="color:var(--sub);font-size:13px">도윤의 휴대폰</div></div><div id="grid"></div><nav id="dock" aria-label="자주 쓰는 앱"></nav></section>
 <section class="scr" id="kakao"><header><button data-go="home" aria-label="뒤로">‹</button>채팅</header><div class="body">
-<button class="row" data-go="room"><b>❤️<br><span>자?</span></b><span>오후 10:12</span></button>
+<button class="row" data-go="room"><b>❤️<br><span>끝나면 전화해 데리러 갈게</span></b><span>오후 9:47</span></button>
 <button class="row" data-chat="jihu"><b>서지후<br><span>아직도 연락 없냐?</span></b><span>오후 10:38</span></button>
 <button class="row" data-chat="mom"><b>엄마<br><span>여자친구 것도 쌌다</span></b><span>오후 2:30</span></button>
 <button class="row" data-chat="team"><b>설계 2팀 (4)<br><span>월요일 도면 확인 부탁드려요</span></b><span>어제</span></button></div></section>
@@ -125,7 +125,7 @@ function apps(){$('grid').textContent='';$('dock').textContent='';
 [['사진','🌸','#f7a8c4','album'],['메모','📝','#e9b949','memo'],['연락처','👤','#5b8def','contact']].forEach(a=>icon(a,$('grid')));
 [['전화','📞','#34c759','phoneapp'],['문자','✉️','#30b0c7','sms'],['카톡','💬','#fee500','kakao']].forEach(a=>icon(a,$('dock')))}
 // [도윤이 보냄(1/0), 시간, 내용, 안읽음]
-[[0,'오후 5:40','나 친구들 만나고 올게'],[1,'오후 5:41','응 재밌게 놀아. 끝나면 말해'],[0,'오후 5:42','웅'],[1,'오후 7:12','집 도착했어?',1],[1,'오후 7:13','천천히 답해도 돼',1],[1,'오후 8:30','오늘 춥대. 따뜻하게 있어',1],[1,'오후 9:47','아직 밖이야? 데리러 갈까',1],[1,'오후 10:12','자?',1]].forEach(([mine,time,text,un])=>{
+[[0,'오후 5:40','나 친구들 만나고 올게'],[1,'오후 5:41','응 재밌게 놀아. 끝나면 말해'],[0,'오후 5:42','웅'],[1,'오후 7:12','집 도착했어?',1],[1,'오후 7:13','천천히 답해도 돼',1],[1,'오후 8:30','오늘 춥다던데 따뜻하게 입었어?',1],[1,'오후 9:47','끝나면 전화해 데리러 갈게',1]].forEach(([mine,time,text,un])=>{
 const l=document.createElement('div'),m=document.createElement('div'),s=document.createElement('small');l.className='line'+(mine?' mine':'');m.className='msg '+(mine?'me':'him');m.textContent=text;if(un){const b=document.createElement('b');b.textContent='1';s.appendChild(b)}s.append(time);l.append(m,s);$('log').appendChild(l)});
 let shots=[],cur=0;
 function mark(n){cur=n;$('cap').textContent=shots[n]+'  '+(n+1)+' / '+shots.length}
